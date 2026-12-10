@@ -108,6 +108,11 @@ supports a single release path. It has no refund or dispute action.
 Deployment is awaiting an on-chain transaction reference.
 HitoPay uses an ADA-only escrow and mints no tokens, so it has no policy ID.
 
+### Verified Preprod demo
+
+- [Deposit: 100 tADA locked in escrow](https://preprod.cardanoscan.io/transaction/170471145f669bc965e3c81fcb71858167d6e7ddc38c93c7996d9ecb36e7ab73)
+- [Settlement: 70 tADA to development and 30 tADA to design](https://preprod.cardanoscan.io/transaction/aa87c66f99db6129795d5b56ce0b55a033127899bb312c7051862642e2a7f4a6)
+
 ### Tests
 
 Run `just build` and `CARDANO_INIT_REQUIRE_DEVNET=1 just test` with Yaci
