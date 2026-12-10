@@ -36,9 +36,9 @@ Open the local URL printed by Vite. Create a Blockfrost-compatible Preprod port 
 
 Connect a CIP-30 wallet configured for **Preprod** with enough tADA for the deposit, fees, and collateral. Use two distinct recipient addresses on the same test network.
 
-1. Under **Financiá el hito**, enter the development and design addresses. Choose **Depositar 100 tADA**, review the transaction, and sign it. Save the deposit reference and wait until the indexer can see the transaction.
-2. After accepting the delivery and confirming the deposit, use the same client wallet, recipient addresses, and deposit reference. Choose **Aprobar y repartir**, review the transaction, and sign it.
-3. Open **Ver transacción en CardanoScan** under **Actividad** to verify the two payments.
+1. Under **Fund the milestone**, enter the development and design addresses. Choose **Deposit 100 tADA**, review the transaction, and sign it. Save the deposit reference and wait until the indexer can see the transaction.
+2. After accepting the delivery and confirming the deposit, use the same client wallet, recipient addresses, and deposit reference. Choose **Approve & release**, review the transaction, and sign it.
+3. Open **View on CardanoScan** under **Activity** to verify the two payments.
 
 The browser submits transactions after wallet approval. Delivery approval happens outside the chain. This testnet version supports a single release path and has no refund or dispute action.
 
@@ -48,7 +48,7 @@ The browser submits transactions after wallet approval. Delivery approval happen
 - **Preprod reference script UTxO:** [`af3313549afe6a5dae307fe5344c9a45e65260d938a14f83ae4b437dde87b4c9#0`](https://preprod.cardanoscan.io/transaction/af3313549afe6a5dae307fe5344c9a45e65260d938a14f83ae4b437dde87b4c9)
 - **Policy ID:** Not applicable. HitoPay locks and releases ADA and does not mint tokens.
 
-The validator was published as a Plutus V3 reference script. The **Publicar referencia del validador** action is for publishing a new reference-script output. Keep the documented reference output unspent.
+The validator was published as a Plutus V3 reference script. The **Publish validator reference** action is for publishing a new reference-script output. Keep the documented reference output unspent.
 
 ### Verified Preprod demo
 
