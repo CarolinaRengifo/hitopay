@@ -164,8 +164,8 @@ async function confirmed(
     await confirmed(provider, release.txHash);
     const payouts = await provider.fetchUTxOs(release.txHash);
     for (const [destination, quantity] of [[first, "70000000"], [second, "30000000"]]) {
-      expect(payouts.find(({ output }) => output.address === destination)?.output.amount)
-        .toContainEqual({ unit: "lovelace", quantity });
+      const payout = payouts.find(({ output }) => output.address === destination);
+      expect(payout?.output.amount.find(({ unit }) => unit === "lovelace")?.quantity).toBe(quantity);
     }
   }, 180_000);
 });
