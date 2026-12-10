@@ -109,6 +109,8 @@ The browser submits transactions only after wallet approval. Delivery approval
 happens outside the chain before the client signs. This testnet iteration
 supports a single release path. It has no refund or dispute action.
 
+addr_test1wqv24y7cfqkmpc4kqenxawdvhkqeg0g6df7nwv9n9p6s5ngkwz2qn
+
 **Preprod reference script UTxO:** [`af3313549afe6a5dae307fe5344c9a45e65260d938a14f83ae4b437dde87b4c9#0`](https://preprod.cardanoscan.io/transaction/af3313549afe6a5dae307fe5344c9a45e65260d938a14f83ae4b437dde87b4c9)
 Deployment is awaiting an on-chain transaction reference.
 HitoPay uses an ADA-only escrow and mints no tokens, so it has no policy ID.
