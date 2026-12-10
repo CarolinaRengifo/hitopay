@@ -5,6 +5,7 @@ import { MeshWallet, YaciProvider } from "@meshsdk/core";
 import { describe, expect, it } from "vitest";
 
 import { GiftCardContract, hasBundledBlueprint } from "./contract.js";
+import { MilestoneContract } from "./milestone.js";
 import { resolveNetwork } from "./node.js";
 
 // End-to-end integration test: a full mint→lock→redeem round-trip against a
@@ -86,7 +87,7 @@ async function confirmed(
 }
 
 (canRun ? describe : describe.skip)("GiftCard round-trip on a Yaci devnet", () => {
-  it("mints + locks a gift card, then redeems it", async () => {
+  it("redeems a gift card and releases a 70/30 HitoPay milestone", async () => {
     const provider = new YaciProvider(indexerUrl, adminUrl);
 
     // A fresh throwaway wallet — no seed phrase needed, the devnet faucet funds
@@ -140,5 +141,31 @@ async function confirmed(
     await redeem.submit();
     await confirmed(provider, redeem.txHash);
     expect(redeem.txHash).toMatch(/^[0-9a-f]{64}$/);
+
+    const recipient = async () => {
+      const recipientWallet = new MeshWallet({
+        networkId: 0,
+        key: { type: "mnemonic", words: MeshWallet.brew() },
+      });
+      await recipientWallet.init();
+      return recipientWallet.getChangeAddress();
+    };
+    const first = await recipient();
+    const second = await recipient();
+    const milestone = new MilestoneContract(provider, network);
+    const { transaction: deposit, reference } = await milestone.fund(wallet, address, first, second);
+    await deposit.sign();
+    await deposit.submit();
+    await confirmed(provider, deposit.txHash);
+
+    const release = await milestone.release(wallet, reference, address, first, second);
+    await release.sign();
+    await release.submit();
+    await confirmed(provider, release.txHash);
+    const payouts = await provider.fetchUTxOs(release.txHash);
+    for (const [destination, quantity] of [[first, "70000000"], [second, "30000000"]]) {
+      expect(payouts.find(({ output }) => output.address === destination)?.output.amount)
+        .toContainEqual({ unit: "lovelace", quantity });
+    }
   }, 180_000);
 });

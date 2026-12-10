@@ -23,3 +23,8 @@ off-chain/.env
 # OS
 .DS_Store
 Thumbs.db
+
+# Generated contract blueprints and frontend bundle
+/blueprint/plutus.json
+/on-chain/plutus.json
+/off-chain/web-dist/

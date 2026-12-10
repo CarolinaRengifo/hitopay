@@ -49,3 +49,7 @@ clean:
     just -f devnet/Justfile clean
     rm -f blueprint/plutus.json
     @echo '{{BOLD + GREEN}}✓ Clean complete{{NORMAL}}'
+
+# Preprod frontend, served on loopback for use with a CIP-30 browser wallet.
+frontend: build-on-chain build-off-chain
+    @cd off-chain && npm run frontend

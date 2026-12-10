@@ -64,3 +64,53 @@ The active network is controlled by a single variable — `CARDANO_NETWORK` in [
 CARDANO_NETWORK=preview
 ```
 To target a different network, edit that one line to `preview`, `preprod`, or `mainnet` and re-run your component's `just` task. Public networks also require a [Demeter](https://demeter.run) API key for that network (`DEMETER_API_KEY`) — set it alongside `CARDANO_NETWORK` in `.env`.
+
+## HitoPay
+
+HitoPay is a Cardano escrow for one freelance milestone with two collaborators.
+A client locks 100 test ADA before delivery. When the client signs the release,
+the development wallet receives 70 ADA and the design wallet receives 30 ADA.
+
+The Aiken validator uses the `is_authorized` predicate from the pinned
+[ContractsLibrary Aiken package](https://github.com/input-output-hk/contracts-library-aiken/blob/14845802e638f57c1a241a667fcc3fda1ba042fe/lib/contracts_library/authorization.ak).
+The settlement rules and MeshJS bindings are specific to HitoPay. See
+[the milestone specification](spec/milestone.md). The gift-card example
+remains available for the original scaffold's tests.
+
+### Run the Preprod frontend
+
+Install Node.js 22+, Aiken v1.1.24 and just. From the repository root:
+
+```sh
+just frontend
+```
+
+Open the local URL printed by Vite. Enter your Blockfrost Preprod Project ID in
+the form. See [the configuration example](off-chain/.env.example). The ID
+stays in the browser form during the session and is sent to Blockfrost with
+requests. Connect a CIP-30 wallet configured for **Preprod** with enough test
+ADA for the deposit, fees and collateral. Supply two distinct recipient
+addresses from the same test network.
+
+1. Choose **Publicar referencia del validador** to publish the Plutus V3 script
+   in a reference-script output owned by the connected wallet. Keep that output
+   unspent. Record its confirmed transaction and output index for the submission.
+2. Choose **Depositar 100 ADA**, review and sign. Keep the printed deposit
+   reference and wait for the indexer to see the output.
+3. Enter the same recipient addresses and reference, then choose
+   **Aprobar y repartir**. Review and sign with the original client wallet.
+   Inspect the confirmed transaction for the two payments.
+
+The browser submits transactions only after wallet approval. Delivery approval
+happens outside the chain before the client signs. This testnet iteration
+supports a single release path. It has no refund or dispute action.
+
+**Preprod script address:** `addr_test1wqv24y7cfqkmpc4kqenxawdvhkqeg0g6df7nwv9n9p6s5ngkwz2qn`.
+Deployment is awaiting an on-chain transaction reference.
+HitoPay uses an ADA-only escrow and mints no tokens, so it has no policy ID.
+
+### Tests
+
+Run `just build` and `CARDANO_INIT_REQUIRE_DEVNET=1 just test` with Yaci
+DevKit installed. The strict setting requires the devnet leg to run. The
+project tests both the scaffold example and the HitoPay deposit and release.

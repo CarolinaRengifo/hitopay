@@ -5,6 +5,7 @@ use cardano/assets
 use cardano/transaction.{
   Input, Output, OutputReference, Transaction, placeholder,
 }
+use contracts_library/authorization
 use helpers.{mock_input, mock_output_reference}
 
 pub type Milestone {
@@ -52,7 +53,11 @@ validator escrow {
     expect VerificationKey(second_key) = terms.second_recipient.payment_credential
 
     and {
-      list.has(tx.extra_signatories, terms.client),
+      authorization.is_authorized(
+        VerificationKey(terms.client),
+        tx.extra_signatories,
+        tx.withdrawals,
+      ),
       first_key != second_key,
       first_key != terms.client,
       second_key != terms.client,

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HitoPay en Preprod</title>
+<style>
+:root{color-scheme:dark;font:16px/1.55 system-ui;color:#eff7f5;background:#101a21}*{box-sizing:border-box}body{margin:0}main{max-width:740px;margin:auto;padding:44px 22px}h1{font-size:clamp(3rem,10vw,5rem);line-height:1;margin:10px 0}p{color:#bfccd1}.tag,a{color:#a3efcf}.shares{display:flex;gap:12px;margin:24px 0}.shares div,form{padding:18px;border:1px solid #3d5359;border-radius:14px;background:#182830}.shares div{flex:1}.shares strong{display:block;font-size:1.45rem}label{display:block;margin:0 0 13px}input,select{display:block;margin-top:4px;width:100%;padding:10px;border:1px solid #50717a;border-radius:8px;background:#101a21;color:inherit;font:inherit}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}button{font:inherit;font-weight:700;background:#a3efcf;color:#10231e;border:0;border-radius:8px;padding:9px 13px;cursor:pointer}button:disabled{opacity:.5}button[value=deploy]{background:#d9ddfa}#status{overflow-wrap:anywhere}:focus-visible{outline:2px solid #e5dbff;outline-offset:3px}
+</style>
+</head>
+<body><main>
+<span class="tag">Cardano Preprod · Fondos de prueba</span>
+<h1>HitoPay</h1>
+<p>Depositá 100 ADA de prueba para un hito. Cuando apruebes la entrega, firmá la transacción que paga a los dos colaboradores.</p>
+<div class="shares"><div>Desarrollo<strong>70 ADA</strong></div><div>Diseño<strong>30 ADA</strong></div></div>
+<form id="milestone">
+<label>Project ID de Blockfrost Preprod<input name="key" type="password" autocomplete="off" required></label>
+<label>Billetera del cliente<select id="wallet" required><option value="">Seleccioná una billetera</option></select></label>
+<label>Dirección de desarrollo<input name="first" spellcheck="false" placeholder="addr_test1…"></label>
+<label>Dirección de diseño<input name="second" spellcheck="false" placeholder="addr_test1…"></label>
+<label>Referencia del depósito<input name="reference" id="reference" spellcheck="false" placeholder="hash#índice"></label>
+<div class="actions">
+<button name="action" value="fund">Depositar 100 ADA</button>
+<button name="action" value="release">Aprobar y repartir</button>
+<button name="action" value="deploy">Publicar referencia del validador</button>
+</div>
+</form>
+<p id="status" role="status" aria-live="polite"></p>
+<a id="explorer" hidden target="_blank" rel="noopener">Ver transacción en CardanoScan</a>
+<script type="module" src="/web/main.ts"></script>
+</main></body></html>
