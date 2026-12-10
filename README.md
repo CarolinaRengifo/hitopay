@@ -85,9 +85,8 @@ Install Node.js 22+, Aiken v1.1.24 and just. From the repository root:
 just frontend
 ```
 
-Open the local URL printed by Vite. Enter your Blockfrost Preprod Project ID in
-the form. See [the configuration example](off-chain/.env.example). The ID
-stays in the browser form during the session and is sent to Blockfrost with
+Open the local URL printed by Vite. Create a Blockfrost-compatible Preprod port in the Demeter console and enter its API key in the form. See [the configuration example](off-chain/.env.example). The ID
+stays in the browser form during the session and is sent only to Demeter with
 requests. Connect a CIP-30 wallet configured for **Preprod** with enough test
 ADA for the deposit, fees and collateral. Supply two distinct recipient
 addresses from the same test network.
@@ -105,7 +104,7 @@ The browser submits transactions only after wallet approval. Delivery approval
 happens outside the chain before the client signs. This testnet iteration
 supports a single release path. It has no refund or dispute action.
 
-**Preprod script address:** `addr_test1wqv24y7cfqkmpc4kqenxawdvhkqeg0g6df7nwv9n9p6s5ngkwz2qn`.
+**Preprod reference script UTxO:** [`af3313549afe6a5dae307fe5344c9a45e65260d938a14f83ae4b437dde87b4c9#0`](https://preprod.cardanoscan.io/transaction/af3313549afe6a5dae307fe5344c9a45e65260d938a14f83ae4b437dde87b4c9)
 Deployment is awaiting an on-chain transaction reference.
 HitoPay uses an ADA-only escrow and mints no tokens, so it has no policy ID.
 

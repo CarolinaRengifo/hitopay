@@ -24,7 +24,8 @@ form.addEventListener("submit", async (event) => {
     const values = new FormData(form);
     const read = (name: string) => String(values.get(name) ?? "").trim();
     const key = read("key");
-    if (!/^preprod[a-zA-Z0-9]+$/.test(key)) throw new Error("Ingresá un Project ID de Blockfrost para Preprod.");
+    if (!/^[a-zA-Z0-9_-]+$/.test(key)) throw new Error("Ingresá la API key del puerto Blockfrost de Demeter en Preprod.");
+    const endpoint = `https://${key}.cardano-preprod.blockfrost-m1.dmtr.host/api/v0`;
     if (!walletSelect.value) throw new Error("Abrí esta página en un navegador con una billetera compatible instalada.");
     if (action !== "deploy" && ![read("first"), read("second")].every((address) => address.startsWith("addr_test1"))) {
       throw new Error("Ingresá las dos direcciones de pago de Preprod.");
@@ -32,7 +33,7 @@ form.addEventListener("submit", async (event) => {
     wallet ??= await BrowserWallet.enable(walletSelect.value);
     if (await wallet.getNetworkId() !== 0) throw new Error("Cambiá la billetera a Preprod.");
     const client = await wallet.getChangeAddress();
-    const contract = new MilestoneContract(new BlockfrostProvider(key), "preprod");
+    const contract = new MilestoneContract(new BlockfrostProvider(endpoint), "preprod");
     status.textContent = "Preparando la transacción. Revisá los detalles en tu billetera.";
     if (action === "fund") {
       const deposit = await contract.fund(wallet, client, read("first"), read("second"));
